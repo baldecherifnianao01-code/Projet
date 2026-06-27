@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Élégance Africa - Mode Tendance & Abordable</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #fafafc;
+            color: #1e1e1e;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --gold: #c9a03d;
+            --gold-light: #f3e5c0;
+            --gray-light: #f5f5f7;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+            --shadow-hover: 0 15px 40px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+            --whatsapp: #25D366;
+            --facebook: #1877f2;
+            --instagram: #e4405f;
+            --tiktok: #000000;
+            --linkedin: #0077b5;
+            --youtube: #ff0000;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+        /* Header & Navbar Améliorée */
+        header {
+            background: var(--black);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+        .top-bar { 
+            background: #1a1a1a; 
+            text-align: center; 
+            padding: 8px; 
+            font-size: 0.85rem; 
+            color: var(--gold); 
+            transition: var(--transition);
+        }
+        .navbar { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            flex-wrap: wrap; 
+            padding: 15px 5%; 
+            max-width: 1400px; 
+            margin: 0 auto; 
+        }
+        .logo h1 { 
+            font-size: 1.8rem; 
+            font-weight: 700; 
+            letter-spacing: 1px;
+        }
+        .logo span { 
+            color: var(--gold); 
+        }
+        .nav-links { 
+            display: flex; 
+            gap: 25px; 
+            list-style: none; 
+            flex-wrap: wrap; 
+            align-items: center;
+        }
+        .nav-links a { 
+            color: white; 
+            text-decoration: none; 
+            font-weight: 500; 
+            transition: var(--transition); 
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .nav-links a:hover, .nav-links a.active { 
+            color: var(--gold); 
+        }
+        
+        /* Badge Nouveau */
+        .badge-new {
+            background: var(--gold);
+            color: var(--black);
+            font-size: 0.6rem;
+            padding: 2px 6px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-left: 5px;
+            animation: pulse-gold 1.5s infinite;
+        }
+        @keyframes pulse-gold {
+            0% { opacity: 0.6; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Dropdown Menu */
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--black);
+            min-width: 220px;
+            padding: 10px 0;
+            border-radius: 15px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 1px solid rgba(201, 160, 61, 0.2);
+        }
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .dropdown-menu li {
+            list-style: none;
+        }
+        .dropdown-menu a {
+            padding: 10px 20px;
+            display: block;
+            color: white;
+            transition: var(--transition);
+        }
+        .dropdown-menu a:hover {
+            background: var(--gold);
+            color: var(--black);
+            padding-left: 25px;
+        }
+        .dropdown i.fa-chevron-down {
+            font-size: 0.7rem;
+            transition: transform 0.3s ease;
+        }
+        .dropdown:hover i.fa-chevron-down {
+            transform: rotate(180deg);
+        }
+
+        .nav-icons { 
+            display: flex; 
+            gap: 20px; 
+            font-size: 1.2rem; 
+            cursor: pointer; 
+        }
+        .nav-icons i { 
+            transition: var(--transition); 
+        }
+        .nav-icons i:hover { 
+            color: var(--gold); 
+        }
+        .cart-icon {
+            position: relative;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: var(--gold);
+            color: var(--black);
+            font-size: 0.7rem;
+            font-weight: bold;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .menu-toggle { 
+            display: none; 
+            font-size: 1.5rem; 
+            cursor: pointer; 
+        }
+        
+        /* Search Container */
+        .search-container { 
+            background: white; 
+            padding: 12px 5%; 
+            box-shadow: var(--shadow); 
+            display: flex; 
+            justify-content: center; 
+            border-bottom: 1px solid #eee; 
+        }
+        .search-box { 
+            width: 100%; 
+            max-width: 500px; 
+            display: flex; 
+            background: #f5f5f7; 
+            border-radius: 50px; 
+            overflow: hidden; 
+        }
+        .search-box input { 
+            flex: 1; 
+            padding: 12px 20px; 
+            border: none; 
+            outline: none; 
+            background: transparent; 
+        }
+        .search-box button { 
+            background: var(--gold); 
+            border: none; 
+            padding: 0 25px; 
+            cursor: pointer; 
+            font-weight: bold;
+        }
+
+        /* Hero */
+        .hero { background: linear-gradient(135deg, #0a0a0a 0%, #2c2c2c 100%); color: white; text-align: center; padding: 80px 20px; }
+        .hero h2 { font-size: 2.8rem; font-weight: 700; }
+        .hero h2 span { color: var(--gold); }
+        .hero p { font-size: 1.2rem; margin: 20px auto; max-width: 700px; }
+        .cta-btn { background: var(--gold); color: var(--black); padding: 12px 32px; border-radius: 40px; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 15px; transition: var(--transition); border: none; cursor: pointer; }
+        .cta-btn:hover { background: #e6b13e; transform: scale(1.02); }
+
+        /* Section Communes */
+        .section-container {
+            max-width: 1300px;
+            margin: 60px auto;
+            padding: 50px 5%;
+            background: white;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--black);
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+            margin: 15px auto 0;
+            border-radius: 5px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1rem;
+        }
+
+        /* Galerie Images Africa */
+        .gallery-section {
+            max-width: 1300px;
+            margin: 60px auto;
+            padding: 50px 5%;
+            background: linear-gradient(145deg, #fff8f0, #ffffff);
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(201, 160, 61, 0.2);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            background: #1a1a1a;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+            background: white;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.02);
+        }
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 20px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        .gallery-overlay h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--gold);
+        }
+        .gallery-overlay p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+        .gallery-instruction {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px 20px;
+            background: #fef9e6;
+            border-radius: 50px;
+            display: inline-block;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 0.85rem;
+        }
+
+        /* Statistiques */
+        .stats-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 30px;
+            text-align: center;
+        }
+        .stat-item {
+            flex: 1;
+            min-width: 180px;
+            padding: 25px 15px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-bottom: 3px solid var(--gold);
+        }
+        .stat-item:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+        .stat-icon { font-size: 2.8rem; color: var(--gold); margin-bottom: 15px; }
+        .stat-number { font-size: 2.8rem; font-weight: 800; color: var(--black); }
+
+        /* Live Counter */
+        .live-counter-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+        }
+        .counter-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-top: 15px; }
+        .counter-item { flex: 1; min-width: 200px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 15px; }
+        .counter-number { font-size: 2.5rem; font-weight: 800; color: var(--gold); }
+        .pulse-dot { display: inline-block; width: 10px; height: 10px; background: #4CAF50; border-radius: 50%; margin-right: 8px; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { transform: scale(0.8); opacity: 0.5; } 100% { transform: scale(1.2); opacity: 1; } }
+
+        /* Avis Clients */
+        .testimonials-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        .testimonial-card {
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            background: white;
+            border-radius: 25px;
+            padding: 30px 25px;
+            transition: var(--transition);
+            border: 1px solid #eee;
+            box-shadow: var(--shadow);
+        }
+        .testimonial-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+        .testimonial-stars { color: var(--gold); margin-bottom: 15px; }
+        .testimonial-text { color: #555; line-height: 1.6; font-style: italic; margin-bottom: 20px; }
+        .testimonial-author { display: flex; align-items: center; gap: 15px; margin-top: 15px; border-top: 1px solid #f0f0f0; padding-top: 20px; }
+        .testimonial-avatar { width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+        .testimonial-info h4 { font-weight: 700; }
+        .testimonial-info p { font-size: 0.8rem; color: #888; }
+
+        /* Tarifs */
+        .pricing-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        .pricing-card {
+            flex: 1;
+            min-width: 280px;
+            background: white;
+            border-radius: 25px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid #eee;
+            position: relative;
+        }
+        .pricing-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); }
+        .pricing-card.popular { border: 2px solid var(--gold); transform: scale(1.02); }
+        .popular-badge { position: absolute; top: 20px; right: -30px; background: var(--gold); color: var(--black); padding: 5px 30px; font-size: 0.75rem; font-weight: 600; transform: rotate(45deg); width: 120px; }
+        .pricing-icon { font-size: 3rem; color: var(--gold); margin-bottom: 20px; }
+        .pricing-plan { font-size: 1.5rem; font-weight: 700; margin-bottom: 15px; }
+        .pricing-price { font-size: 2.5rem; font-weight: 800; color: var(--gold); }
+        .pricing-price span { font-size: 1rem; font-weight: 400; color: #888; }
+        .pricing-features { list-style: none; text-align: left; margin: 25px 0; }
+        .pricing-features li { padding: 8px 0; display: flex; align-items: center; gap: 10px; }
+        .pricing-features li i { color: var(--gold); }
+        .pricing-btn { background: var(--black); color: white; padding: 12px 30px; border-radius: 40px; width: 100%; border: none; cursor: pointer; transition: var(--transition); }
+        .pricing-btn:hover { background: var(--gold); color: black; }
+
+        /* Google Maps */
+        .maps-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .map-wrapper { flex: 2; min-width: 280px; border-radius: 20px; overflow: hidden; }
+        .map-wrapper iframe { width: 100%; height: 400px; border: none; }
+        .contact-info-card { flex: 1; min-width: 260px; background: linear-gradient(145deg, #f8f8f8, #ffffff); border-radius: 20px; padding: 30px 25px; border: 1px solid #eee; }
+        .info-item { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; padding: 12px; background: white; border-radius: 15px; }
+        .info-icon { width: 45px; height: 45px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--black); }
+        .whatsapp-btn-map { background: var(--whatsapp); color: white; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 14px 20px; border-radius: 50px; text-decoration: none; font-weight: 600; margin-top: 20px; transition: var(--transition); }
+
+        /* Formulaire Contact */
+        .modern-form { display: flex; flex-direction: column; gap: 25px; max-width: 700px; margin: 0 auto; }
+        .input-group { position: relative; display: flex; align-items: center; }
+        .input-group i { position: absolute; left: 18px; color: var(--gold); font-size: 1.1rem; }
+        .input-group input, .input-group textarea { width: 100%; padding: 15px 20px 15px 50px; border: 2px solid #eee; border-radius: 50px; font-size: 1rem; outline: none; transition: var(--transition); background: #fafafc; }
+        .input-group textarea { border-radius: 25px; min-height: 120px; padding-top: 15px; }
+        .input-group input:focus, .input-group textarea:focus { border-color: var(--gold); background: white; }
+        .form-submit { background: var(--black); color: white; border: none; padding: 15px 30px; border-radius: 50px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .form-submit:hover { background: var(--gold); color: black; }
+
+        /* Réseaux Sociaux */
+        .social-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+        .social-card {
+            flex: 1;
+            min-width: 170px;
+            background: linear-gradient(145deg, #f8f8f8, #ffffff);
+            border-radius: 20px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid #eee;
+            text-decoration: none;
+            color: inherit;
+        }
+        .social-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); }
+        .social-icon { font-size: 3rem; margin-bottom: 15px; transition: var(--transition); }
+        .social-card:hover .social-icon { transform: scale(1.1); }
+        .social-name { font-weight: 700; margin-bottom: 8px; }
+        .social-followers { font-size: 0.85rem; color: #888; }
+        .social-card.facebook .social-icon { color: var(--facebook); }
+        .social-card.instagram .social-icon { color: var(--instagram); }
+        .social-card.tiktok .social-icon { color: var(--tiktok); }
+        .social-card.linkedin .social-icon { color: var(--linkedin); }
+        .social-card.youtube .social-icon { color: var(--youtube); }
+
+        /* FAQ Accordéon */
+        .faq-container { display: flex; flex-direction: column; gap: 16px; }
+        .faq-item { background: #f5f5f7; border-radius: 16px; overflow: hidden; border: 1px solid #eee; }
+        .faq-question { display: flex; justify-content: space-between; align-items: center; padding: 20px 25px; cursor: pointer; font-weight: 600; background: white; transition: var(--transition); }
+        .faq-question:hover { background: #fef9e6; }
+        .faq-question i { color: var(--gold); transition: transform 0.3s ease; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1); background: white; }
+        .faq-item.active .faq-answer { max-height: 200px; border-top: 1px solid var(--gold-light); }
+        .faq-answer p { padding: 20px 25px; color: #555; }
+
+        /* Newsletter */
+        .newsletter-form {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .newsletter-form input { flex: 2; min-width: 250px; padding: 15px 20px; border: 2px solid #eee; border-radius: 50px; font-size: 1rem; outline: none; }
+        .newsletter-form input:focus { border-color: var(--gold); }
+        .newsletter-form button { background: var(--black); color: white; border: none; padding: 15px 30px; border-radius: 50px; font-weight: 600; cursor: pointer; transition: var(--transition); }
+        .newsletter-form button:hover { background: var(--gold); color: black; }
+
+        /* Footer */
+        .footer {
+            background: var(--black);
+            color: #ccc;
+            margin-top: 50px;
+        }
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 50px 5% 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+        }
+        .footer-col { flex: 1; min-width: 200px; }
+        .footer-col h4 { color: var(--gold); margin-bottom: 20px; font-size: 1.2rem; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+        .footer-logo { font-size: 1.5rem; font-weight: 700; margin-bottom: 15px; }
+        .footer-logo span { color: var(--gold); }
+        .footer-about { line-height: 1.6; margin-bottom: 20px; font-size: 0.9rem; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: #ccc; text-decoration: none; transition: var(--transition); }
+        .footer-links a:hover { color: var(--gold); padding-left: 5px; }
+        .footer-contact p { margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .footer-contact i { color: var(--gold); width: 25px; }
+        .footer-social { display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
+        .footer-social a { width: 40px; height: 40px; background: #222; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: white; transition: var(--transition); }
+        .footer-social a:hover { background: var(--gold); color: var(--black); transform: translateY(-3px); }
+        .footer-newsletter input { padding: 12px 15px; border: none; border-radius: 50px; outline: none; background: #222; color: white; width: 100%; margin-bottom: 10px; }
+        .footer-newsletter button { background: var(--gold); border: none; padding: 12px 20px; border-radius: 50px; cursor: pointer; font-weight: 600; width: 100%; }
+        .footer-bottom { text-align: center; padding: 20px; border-top: 1px solid #222; font-size: 0.8rem; }
+
+        /* Boutique */
+        .filters-section { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; padding: 25px 5%; background: white; border-bottom: 1px solid #eee; }
+        .filter-btn { background: #f0f0f0; border: none; padding: 8px 20px; border-radius: 30px; cursor: pointer; transition: var(--transition); }
+        .filter-btn:hover, .filter-btn.active { background: var(--gold); }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 30px; padding: 40px 5%; max-width: 1400px; margin: 0 auto; }
+        .product-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); position: relative; }
+        .product-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+        .badge { position: absolute; top: 15px; left: 15px; background: var(--gold); padding: 4px 12px; border-radius: 30px; font-size: 0.7rem; font-weight: bold; }
+        .product-img { width: 100%; height: 280px; object-fit: cover; }
+        .product-info { padding: 18px; }
+        .product-title { font-weight: 600; }
+        .product-price { font-weight: 700; color: var(--gold); font-size: 1.2rem; margin: 8px 0; }
+        .btn-add-cart { background: var(--black); color: white; border: none; width: 100%; padding: 10px; border-radius: 40px; font-weight: 600; margin-top: 10px; cursor: pointer; transition: var(--transition); }
+        .btn-add-cart:hover { background: var(--gold); color: black; }
+
+        /* Panier */
+        .cart-sidebar { position: fixed; top: 0; right: -450px; width: 400px; max-width: 90%; height: 100%; background: white; box-shadow: -5px 0 20px rgba(0,0,0,0.2); z-index: 1100; transition: 0.3s; padding: 20px; overflow-y: auto; }
+        .cart-sidebar.open { right: 0; }
+        .checkout-btn { background: var(--gold); width: 100%; padding: 12px; border: none; border-radius: 40px; font-weight: bold; margin-top: 20px; cursor: pointer; }
+
+        @media (max-width: 860px) {
+            .nav-links { display: none; width: 100%; flex-direction: column; align-items: center; padding: 20px 0; gap: 15px; }
+            .nav-links.show { display: flex; }
+            .menu-toggle { display: block; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; transform: none; background: transparent; padding-left: 20px; box-shadow: none; display: none; }
+            .dropdown.active .dropdown-menu { display: block; }
+            .dropdown i.fa-chevron-down { display: inline-block; }
+            .stat-number { font-size: 2rem; }
+            .counter-number { font-size: 1.8rem; }
+            .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="top-bar">✨ Livraison gratuite à partir de 50€ ✨</div>
+    <div class="navbar">
+        <div class="logo"><h1>Élégance <span>Africa</span></h1></div>
+        <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#" data-page="home" class="active">Accueil</a></li>
+            
+            <!-- Dropdown Vêtements -->
+            <li class="dropdown">
+                <a href="#">Vêtements <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="#" data-page="men">👔 Hommes</a></li>
+                    <li><a href="#" data-page="women">👗 Femmes</a></li>
+                    <li><a href="#" data-page="new-arrivals">✨ Nouveautés <span class="badge-new">NEW</span></a></li>
+                </ul>
+            </li>
+            
+            <!-- Dropdown Chaussures -->
+            <li class="dropdown">
+                <a href="#">Chaussures <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="#" data-page="shoes-men">👞 Hommes</a></li>
+                    <li><a href="#" data-page="shoes-women">👠 Femmes</a></li>
+                    <li><a href="#" data-page="sale">🔥 Soldes <span class="badge-new">-30%</span></a></li>
+                </ul>
+            </li>
+            
+            <li><a href="#" data-page="about">À propos</a></li>
+            <li><a href="#" data-page="contact">Contact</a></li>
+            <li><a href="#" data-page="promo">🎁 Promos <span class="badge-new">🔥</span></a></li>
+        </ul>
+        <div class="nav-icons">
+            <i class="fas fa-search" id="searchIcon"></i>
+            <div class="cart-icon" id="cartIconWrapper">
+                <i class="fas fa-shopping-cart" id="cartIcon"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </div>
+    <div class="search-container" id="searchContainer" style="display: none;">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Rechercher un produit...">
+            <button id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+</header>
+
+<main id="mainContent"></main>
+
+<div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header"><h3><i class="fas fa-shopping-bag"></i> Mon Panier</h3><i class="fas fa-times" id="closeCart" style="cursor:pointer; font-size:1.3rem;"></i></div>
+    <div id="cartItemsList" class="cart-items">Votre panier est vide.</div>
+    <div id="cartTotal" class="cart-total">Total: 0€</div>
+    <button class="checkout-btn" id="checkoutBtn"><i class="fab fa-whatsapp"></i> Commander via WhatsApp</button>
+</div>
+
+<script>
+    // Configuration des images Africa
+    const africaImages = [
+        { name: "Africa1.png", path: "Africa1.png", title: "Élégance Africa", desc: "L'élégance est notre identité, la qualité notre promesse." },
+        { name: "Africa2.png", path: "Africa2.png", title: "Notre Promesse", desc: "Qualité garantie, service client dédié, livraison rapide." },
+        { name: "Africa3.png", path: "Africa3.png", title: "Design Africain", desc: "Une fierté africaine. Une marque. Une identité." },
+        { name: "Africa4.png", path: "Africa4.png", title: "Notre Culture", desc: "L'élégance n'est pas un choix, c'est une identité." }
+    ];
+
+    let products = [
+        { id: 1, name: "Robe Caftan Doré", category: "femmes", type: "robe", price: 59.99, oldPrice: 89.99, image: "https://placehold.co/400x500/2c2c2c/gold?text=Robe+Gold", sizes: ["S","M","L","XL"], promotion: true },
+        { id: 2, name: "Blazer Noir Élégant", category: "hommes", type: "vetement", price: 79.99, oldPrice: null, image: "https://placehold.co/400x500/111/white?text=Blazer", sizes: ["M","L","XL"], promotion: false },
+        { id: 3, name: "Baskets Sport Cuir", category: "hommes", type: "chaussures", price: 49.99, oldPrice: 69.99, image: "https://placehold.co/400x500/333/gold?text=Baskets", sizes: ["40","41","42","43"], promotion: true },
+        { id: 4, name: "Sandales à Talons", category: "femmes", type: "chaussures", price: 45.99, oldPrice: null, image: "https://placehold.co/400x500/2a2a2a/gold?text=Sandales", sizes: ["36","37","38","39"], promotion: false },
+        { id: 5, name: "Robe Printemps Fleurie", category: "femmes", type: "vetement", price: 39.99, oldPrice: 59.99, image: "https://placehold.co/400x500/f5f5f5/black?text=Robe+Fleurie", sizes: ["S","M","L"], promotion: true },
+        { id: 6, name: "Chemise Lin Blanc", category: "hommes", type: "vetement", price: 34.99, oldPrice: null, image: "https://placehold.co/400x500/eee/black?text=Chemise", sizes: ["M","L","XL"], promotion: false },
+        { id: 7, name: "Mocassins Cuir Marron", category: "hommes", type: "chaussures", price: 69.99, oldPrice: 99.99, image: "https://placehold.co/400x500/442200/white?text=Mocassins", sizes: ["41","42","43"], promotion: true },
+        { id: 8, name: "Escarpins Nude", category: "femmes", type: "chaussures", price: 54.99, oldPrice: null, image: "https://placehold.co/400x500/d4a373/white?text=Escarpins", sizes: ["37","38","39"], promotion: false }
+    ];
+
+    let cart = [];
+    let currentFilter = "all";
+    let currentSearch = "";
+    let currentPriceMax = 9999;
+    let currentSize = "";
+    let animationTriggered = false;
+
+    const mainEl = document.getElementById("mainContent");
+    const cartSidebar = document.getElementById("cartSidebar");
+    const cartItemsList = document.getElementById("cartItemsList");
+    const cartTotalSpan = document.getElementById("cartTotal");
+    const cartCountSpan = document.getElementById("cartCount");
+
+    const companyInfo = {
+        phone: "+212688789184",
+        whatsapp: "212688789184",
+        email: "baldecherifnianao01@gmail.com",
+        address: "Casablanca Oulfa, Maroc",
+        addressFull: "Quartier Oulfa, Casablanca 20250, Maroc"
+    };
+
+    const socialStats = {
+        instagram: { followers: "125K", url: "https://instagram.com/eleganceafrica" },
+        facebook: { followers: "89K", url: "https://facebook.com/eleganceafrica" },
+        tiktok: { followers: "234K", url: "https://tiktok.com/@eleganceafrica" },
+        linkedin: { followers: "15K", url: "https://linkedin.com/company/eleganceafrica" },
+        youtube: { followers: "42K", url: "https://youtube.com/@eleganceafrica" }
+    };
+
+    const testimonialsData = [
+        { name: "Aïssata Diallo", job: "Styliste - Dakar", rating: 5, comment: "J'adore Élégance Africa ! La robe caftan dorée est magnifique !", avatar: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=150&h=150&fit=crop" },
+        { name: "Mamadou Koné", job: "Entrepreneur - Abidjan", rating: 5, comment: "Excellente expérience d'achat. Livraison rapide et produits conformes.", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop" },
+        { name: "Fatoumata Sow", job: "Influenceuse - Bamako", rating: 4, comment: "Très belle sélection de chaussures tendance. Je recommande !", avatar: "https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=150&h=150&fit=crop" }
+    ];
+
+    const faqData = [
+        { question: "📦 Comment commander ?", answer: "Commandez facilement en 3 étapes : Parcourez notre boutique, ajoutez au panier, validez via WhatsApp." },
+        { question: "💰 Quels sont les tarifs ?", answer: "Vêtements à partir de 34,99€, chaussures à partir de 45,99€. Livraison offerte dès 50€." },
+        { question: "⏱️ Délai de livraison ?", answer: "Livraison standard : 3-5 jours. Livraison express : 24-48h." },
+        { question: "💳 Paiement disponible ?", answer: "Carte bancaire, Mobile Money, Paiement à la livraison, WhatsApp Pay." }
+    ];
+
+    const pricingPlans = [
+        { name: "Basic", price: "29", icon: "fas fa-user", features: ["1 article par commande", "Livraison standard", "Support email"], popular: false },
+        { name: "Pro", price: "59", icon: "fas fa-star", features: ["Jusqu'à 5 articles", "Livraison express", "Support prioritaire", "Retour gratuit"], popular: true },
+        { name: "Enterprise", price: "99", icon: "fas fa-crown", features: ["Articles illimités", "Livraison 24h", "Support dédié 24/7", "Retour gratuit illimité"], popular: false }
+    ];
+
+    // Panier
+    function saveCart() { localStorage.setItem("eleganceCart", JSON.stringify(cart)); renderCartUI(); }
+    function loadCart() { const saved = localStorage.getItem("eleganceCart"); if(saved) cart = JSON.parse(saved); renderCartUI(); }
+    function addToCart(product, sizeSelected = "M") { const existing = cart.find(item => item.id === product.id && item.size === sizeSelected); if(existing) existing.quantity++; else cart.push({ ...product, quantity: 1, size: sizeSelected }); saveCart(); alert("✅ Ajouté au panier !"); }
+    function removeFromCart(index) { cart.splice(index,1); saveCart(); }
+    function updateQuantity(index, delta) { if(cart[index].quantity + delta <= 0) removeFromCart(index); else { cart[index].quantity += delta; saveCart(); } }
+    function renderCartUI() { 
+        if(!cartItemsList) return; 
+        let totalItems = 0;
+        if(cart.length === 0) { 
+            cartItemsList.innerHTML = "Votre panier est vide."; 
+            cartTotalSpan.innerText = "Total: 0€";
+            if(cartCountSpan) cartCountSpan.innerText = "0";
+            return; 
+        }
+        let html = ""; 
+        let total = 0; 
+        cart.forEach((item, idx) => { 
+            total += item.price * item.quantity;
+            totalItems += item.quantity;
+            html += `<div style="display:flex; gap:12px; margin-bottom:15px; border-bottom:1px solid #eee; padding-bottom:10px;">
+                        <img src="${item.image}" width="60" height="60" style="border-radius:10px; object-fit:cover;">
+                        <div style="flex:1;">
+                            <b>${item.name}</b> (${item.size})<br>
+                            ${item.price}€ x ${item.quantity}
+                            <div style="margin-top:5px;">
+                                <button onclick="updateQuantity(${idx}, -1)" style="padding:2px 8px; margin-right:5px;">-</button>
+                                <button onclick="updateQuantity(${idx}, 1)" style="padding:2px 8px; margin-right:5px;">+</button>
+                                <button onclick="removeFromCart(${idx})" style="padding:2px 8px;">🗑️</button>
+                            </div>
+                        </div>
+                        <div>${(item.price * item.quantity).toFixed(2)}€</div>
+                    </div>`; 
+        }); 
+        cartItemsList.innerHTML = html; 
+        cartTotalSpan.innerText = `Total: ${total.toFixed(2)}€`;
+        if(cartCountSpan) cartCountSpan.innerText = totalItems;
+    }
+    window.updateQuantity = updateQuantity; 
+    window.removeFromCart = removeFromCart;
+
+    // Animations
+    function animateCounter(element, target, suffix = "") { let current = 0; const increment = target / 50; const timer = setInterval(() => { current += increment; if (current >= target) { element.innerText = target + suffix; clearInterval(timer); } else { element.innerText = Math.floor(current) + suffix; } }, 20); }
+    function initStatsCounters() { const statsSection = document.getElementById('statsSection'); if (!statsSection || animationTriggered) return; const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting && !animationTriggered) { animationTriggered = true; animateCounter(document.getElementById('clientCount'), 500, "+"); animateCounter(document.getElementById('productCount'), 1200, "+"); animateCounter(document.getElementById('satisfactionCount'), 98, "%"); animateCounter(document.getElementById('supportCount'), 24, "/7"); observer.disconnect(); } }); }, { threshold: 0.3 }); observer.observe(statsSection); }
+    function initFaqAccordion() { document.querySelectorAll('.faq-item').forEach(item => { item.querySelector('.faq-question')?.addEventListener('click', () => item.classList.toggle('active')); }); }
+
+    // Sections
+    function renderStatsSection() {
+        return `<div id="statsSection" class="section-container"><h2 class="section-title">📊 Chiffres clés</h2><div class="stats-container"><div class="stat-item"><div class="stat-icon"><i class="fas fa-user-friends"></i></div><div class="stat-number"><span id="clientCount">0</span>+</div><div class="stat-label">Clients satisfaits</div></div><div class="stat-item"><div class="stat-icon"><i class="fas fa-tshirt"></i></div><div class="stat-number"><span id="productCount">0</span>+</div><div class="stat-label">Produits disponibles</div></div><div class="stat-item"><div class="stat-icon"><i class="fas fa-smile-wink"></i></div><div class="stat-number"><span id="satisfactionCount">0</span>%</div><div class="stat-label">Taux de satisfaction</div></div><div class="stat-item"><div class="stat-icon"><i class="fas fa-headset"></i></div><div class="stat-number"><span id="supportCount">0</span>/7</div><div class="stat-label">Support client</div></div></div></div>`;
+    }
+
+    function renderLiveCounterSection() {
+        return `<div class="section-container live-counter-section"><h2 class="section-title" style="color:white;">🌍 Activité en temps réel</h2><div class="counter-stats"><div class="counter-item"><div class="counter-number"><span class="pulse-dot"></span><span id="liveVisitors">128</span></div><div class="counter-label">Visiteurs en ligne</div></div><div class="counter-item"><div class="counter-number"><span id="todayViews">2450</span>+</div><div class="counter-label">Consultations aujourd'hui</div></div><div class="counter-item"><div class="counter-number"><span id="currentPageViews">18</span></div><div class="counter-label">Sur cette page actuellement</div></div></div></div>`;
+    }
+
+    function renderTestimonialsSection() {
+        return `<div class="section-container"><h2 class="section-title">💬 Avis clients</h2><p class="section-subtitle">Ce que nos clients pensent de nous</p><div class="testimonials-container">${testimonialsData.map(t => `<div class="testimonial-card"><div class="testimonial-stars">${Array(5).fill().map((_, i) => `<i class="fas ${i < t.rating ? 'fa-star' : 'fa-star-o'}"></i>`).join('')}</div><p class="testimonial-text">"${t.comment}"</p><div class="testimonial-author"><img class="testimonial-avatar" src="${t.avatar}"><div class="testimonial-info"><h4>${t.name}</h4><p>${t.job}</p></div></div></div>`).join('')}</div></div>`;
+    }
+
+    function renderAfricaGallerySection() {
+        return `<div class="gallery-section"><h2 class="section-title">🌍 Notre Univers Africain</h2><p class="section-subtitle">Découvrez l'inspiration derrière nos collections - L'élégance, notre culture, votre style</p><div class="gallery-grid">${africaImages.map(img => `<div class="gallery-item"><img src="${img.path}" alt="${img.title}" onerror="this.src='https://placehold.co/500x500/1a1a1a/gold?text=${encodeURIComponent(img.name)}'"><div class="gallery-overlay"><h4>${img.title}</h4><p>${img.desc}</p></div></div>`).join('')}</div><div style="text-align: center; margin-top: 20px;"><p class="gallery-instruction"><i class="fas fa-info-circle"></i> Placez vos images Africa1.png, Africa2.png, Africa3.png, Africa4.png dans le dossier de la page</p></div></div>`;
+    }
+
+    function renderPricingSection() {
+        return `<div class="section-container"><h2 class="section-title">💎 Nos forfaits</h2><p class="section-subtitle">Choisissez l'offre qui vous correspond</p><div class="pricing-container">${pricingPlans.map(plan => `<div class="pricing-card ${plan.popular ? 'popular' : ''}">${plan.popular ? '<div class="popular-badge">⭐ POPULAIRE</div>' : ''}<div class="pricing-icon"><i class="${plan.icon}"></i></div><h3 class="pricing-plan">${plan.name}</h3><div class="pricing-price">${plan.price}€<span>/mois</span></div><ul class="pricing-features">${plan.features.map(f => `<li><i class="fas fa-check-circle"></i> ${f}</li>`).join('')}</ul><button class="pricing-btn" data-plan="${plan.name}">Choisir ${plan.name}</button></div>`).join('')}</div></div>`;
+    }
+
+    function renderGoogleMapsSection() {
+        return `<div class="section-container"><h2 class="section-title">📍 Notre boutique</h2><p class="section-subtitle">Retrouvez-nous à Casablanca Oulfa</p><div class="maps-container"><div class="map-wrapper"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d26593.89182560578!2d-7.6399!3d33.5731!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda7cd4b8a4e5b2b%3A0x2d5c5e5e5e5e5e5e!2sOulfa%2C%20Casablanca!5e0!3m2!1sfr!2sma!4v1700000000000!5m2!1sfr!2sma" allowfullscreen="" loading="lazy"></iframe></div><div class="contact-info-card"><h3 style="margin-bottom:20px;">📞 Nos coordonnées</h3><div class="info-item"><div class="info-icon"><i class="fas fa-map-marker-alt"></i></div><div><h4>Adresse</h4><p>${companyInfo.addressFull}</p></div></div><div class="info-item"><div class="info-icon"><i class="fas fa-phone"></i></div><div><h4>Téléphone</h4><a href="tel:${companyInfo.phone}" style="text-decoration:none; color:black;">${companyInfo.phone}</a></div></div><div class="info-item"><div class="info-icon"><i class="fas fa-envelope"></i></div><div><h4>Email</h4><a href="mailto:${companyInfo.email}" style="text-decoration:none; color:black;">${companyInfo.email}</a></div></div><a href="https://wa.me/${companyInfo.whatsapp}?text=Bonjour%20Élégance%20Africa" target="_blank" class="whatsapp-btn-map"><i class="fab fa-whatsapp"></i> Contactez-nous sur WhatsApp</a></div></div></div>`;
+    }
+
+    function renderContactFormSection() {
+        return `<div class="section-container"><h2 class="section-title">📩 Envoyez-nous un message</h2><p class="section-subtitle">Nous vous répondons sous 24h</p><form class="modern-form" id="mainContactForm"><div class="input-group"><i class="fas fa-user"></i><input type="text" placeholder="Votre nom complet" required></div><div class="input-group"><i class="fas fa-envelope"></i><input type="email" placeholder="Votre adresse email" required></div><div class="input-group"><i class="fas fa-phone"></i><input type="tel" placeholder="Votre numéro de téléphone" required></div><div class="input-group"><i class="fas fa-comment"></i><textarea placeholder="Votre message..." required></textarea></div><button type="submit" class="form-submit"><i class="fas fa-paper-plane"></i> Envoyer le message</button><div id="contactFormMessage" style="margin-top:15px; text-align:center;"></div></form></div>`;
+    }
+
+    function renderSocialSection() {
+        return `<div class="section-container"><h2 class="section-title">🌟 Suivez-nous</h2><p class="section-subtitle">Rejoignez notre communauté</p><div class="social-grid"><a href="${socialStats.facebook.url}" target="_blank" class="social-card facebook"><div class="social-icon"><i class="fab fa-facebook-f"></i></div><div class="social-name">Facebook</div><div class="social-followers"><i class="fas fa-users"></i> ${socialStats.facebook.followers} abonnés</div></a><a href="${socialStats.instagram.url}" target="_blank" class="social-card instagram"><div class="social-icon"><i class="fab fa-instagram"></i></div><div class="social-name">Instagram</div><div class="social-followers"><i class="fas fa-users"></i> ${socialStats.instagram.followers} abonnés</div></a><a href="${socialStats.tiktok.url}" target="_blank" class="social-card tiktok"><div class="social-icon"><i class="fab fa-tiktok"></i></div><div class="social-name">TikTok</div><div class="social-followers"><i class="fas fa-users"></i> ${socialStats.tiktok.followers} abonnés</div></a><a href="${socialStats.linkedin.url}" target="_blank" class="social-card linkedin"><div class="social-icon"><i class="fab fa-linkedin-in"></i></div><div class="social-name">LinkedIn</div><div class="social-followers"><i class="fas fa-users"></i> ${socialStats.linkedin.followers} abonnés</div></a><a href="${socialStats.youtube.url}" target="_blank" class="social-card youtube"><div class="social-icon"><i class="fab fa-youtube"></i></div><div class="social-name">YouTube</div><div class="social-followers"><i class="fas fa-users"></i> ${socialStats.youtube.followers} abonnés</div></a></div></div>`;
+    }
+
+    function renderNewsletterSection() {
+        return `<div class="section-container"><h2 class="section-title">✉️ Newsletter</h2><p class="section-subtitle">Inscrivez-vous et recevez -10% sur votre première commande</p><form class="newsletter-form" id="newsletterForm"><input type="email" placeholder="Votre adresse email" required><button type="submit"><i class="fas fa-paper-plane"></i> S'abonner</button></form><div id="newsletterSuccess" style="display:none; text-align:center; margin-top:20px; color:green;">✅ Merci pour votre inscription !</div></div>`;
+    }
+
+    function renderFaqSection() {
+        return `<div class="section-container"><h2 class="section-title">❓ Questions fréquentes</h2><div class="faq-container">${faqData.map(faq => `<div class="faq-item"><div class="faq-question"><span>${faq.question}</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>${faq.answer}</p></div></div>`).join('')}</div></div>`;
+    }
+
+    function renderFooter() {
+        return `<footer class="footer"><div class="footer-container"><div class="footer-col"><div class="footer-logo">Élégance <span>Africa</span></div><p class="footer-about">Mode tendance et accessible pour hommes, femmes et jeunes. Qualité premium à prix abordables.</p><div class="footer-social"><a href="${socialStats.facebook.url}" target="_blank"><i class="fab fa-facebook-f"></i></a><a href="${socialStats.instagram.url}" target="_blank"><i class="fab fa-instagram"></i></a><a href="${socialStats.tiktok.url}" target="_blank"><i class="fab fa-tiktok"></i></a><a href="${socialStats.linkedin.url}" target="_blank"><i class="fab fa-linkedin-in"></i></a><a href="${socialStats.youtube.url}" target="_blank"><i class="fab fa-youtube"></i></a></div></div><div class="footer-col"><h4>Liens rapides</h4><ul class="footer-links"><li><a href="#" data-nav="home">Accueil</a></li><li><a href="#" data-nav="shop">Boutique</a></li><li><a href="#" data-nav="about">À propos</a></li><li><a href="#" data-nav="contact">Contact</a></li></ul></div><div class="footer-col"><h4>Contact</h4><div class="footer-contact"><p><i class="fas fa-phone"></i> ${companyInfo.phone}</p><p><i class="fas fa-envelope"></i> ${companyInfo.email}</p><p><i class="fas fa-map-marker-alt"></i> ${companyInfo.addressFull}</p></div></div><div class="footer-col"><h4>Newsletter</h4><p>Recevez nos offres exclusives</p><form id="footerNewsletterForm"><input type="email" placeholder="Votre email" required><button type="submit"><i class="fas fa-paper-plane"></i> S'abonner</button></form></div></div><div class="footer-bottom"><p>&copy; 2024 Élégance Africa. Tous droits réservés. | L'élégance est notre identité, la qualité notre promesse.</p></div></footer>`;
+    }
+
+    // Filtres et produits
+    function getFilteredProducts() { 
+        let filtered = products; 
+        if(currentFilter !== "all") { 
+            if(currentFilter === "hommes") filtered = filtered.filter(p => p.category === "hommes"); 
+            else if(currentFilter === "femmes") filtered = filtered.filter(p => p.category === "femmes"); 
+            else if(currentFilter === "vetements-hommes") filtered = filtered.filter(p => p.category === "hommes" && p.type === "vetement"); 
+            else if(currentFilter === "vetements-femmes") filtered = filtered.filter(p => p.category === "femmes" && p.type === "vetement"); 
+            else if(currentFilter === "chaussures-hommes") filtered = filtered.filter(p => p.category === "hommes" && p.type === "chaussures"); 
+            else if(currentFilter === "chaussures-femmes") filtered = filtered.filter(p => p.category === "femmes" && p.type === "chaussures"); 
+        } 
+        if(currentSearch) filtered = filtered.filter(p => p.name.toLowerCase().includes(currentSearch.toLowerCase())); 
+        filtered = filtered.filter(p => p.price <= currentPriceMax); 
+        if(currentSize) filtered = filtered.filter(p => p.sizes.includes(currentSize)); 
+        return filtered; 
+    }
+    
+    function renderProductsGrid(productsArray) { 
+        if(productsArray.length === 0) return `<div style="text-align:center; padding:50px;">Aucun produit trouvé.</div>`; 
+        return `<div class="products-grid">${productsArray.map(p => `<div class="product-card">${p.promotion ? '<div class="badge">PROMO -20%</div>' : ''}<img class="product-img" src="${p.image}"><div class="product-info"><div class="product-title">${p.name}</div><div class="product-category" style="font-size:0.8rem; color:gray;">${p.category === "hommes" ? "Homme" : "Femme"} • ${p.type === "chaussures"? "Chaussures" : "Vêtement"}</div><div class="product-price">${p.price}€ ${p.oldPrice ? `<span style="text-decoration:line-through; font-size:0.8rem; color:#aaa;">${p.oldPrice}€</span>` : ''}</div><select class="size-select" style="width:100%; margin-bottom:8px; border-radius:20px; padding:5px;">${p.sizes.map(s => `<option>${s}</option>`).join('')}</select><button class="btn-add-cart" data-id="${p.id}">🛒 Acheter maintenant</button></div></div>`).join('')}</div>`; 
+    }
+    
+    function attachProductEvents() { 
+        document.querySelectorAll('.btn-add-cart').forEach(btn => { 
+            btn.removeEventListener('click', handleAddToCart);
+            btn.addEventListener('click', handleAddToCart); 
+        }); 
+    }
+    
+    function handleAddToCart(e) { 
+        const id = parseInt(e.currentTarget.dataset.id); 
+        const product = products.find(p => p.id === id); 
+        const select = e.currentTarget.closest('.product-card')?.querySelector('.size-select'); 
+        addToCart(product, select?.value || "M"); 
+    }
+    
+    function attachPricingEvents() { 
+        document.querySelectorAll('.pricing-btn').forEach(btn => { 
+            btn.addEventListener('click', () => alert("✨ Merci pour votre intérêt ! Un conseiller vous contactera sous 24h.")); 
+        }); 
+    }
+    
+    function initNewsletter() { 
+        const form = document.getElementById('newsletterForm'); 
+        if(form) form.addEventListener('submit', (e) => { 
+            e.preventDefault(); 
+            document.getElementById('newsletterSuccess').style.display = 'block'; 
+            form.reset(); 
+            setTimeout(() => document.getElementById('newsletterSuccess').style.display = 'none', 3000); 
+        }); 
+        const footerForm = document.getElementById('footerNewsletterForm'); 
+        if(footerForm) footerForm.addEventListener('submit', (e) => { 
+            e.preventDefault(); 
+            alert("✅ Merci pour votre inscription à la newsletter !"); 
+            footerForm.reset(); 
+        }); 
+    }
+    
+    function initContactForm() { 
+        const form = document.getElementById('mainContactForm'); 
+        if(form) form.addEventListener('submit', (e) => { 
+            e.preventDefault(); 
+            const msgDiv = document.getElementById('contactFormMessage'); 
+            msgDiv.innerHTML = '✅ Message envoyé avec succès ! Nous vous répondrons sous 24h.'; 
+            msgDiv.style.color = 'green'; 
+            form.reset(); 
+            setTimeout(() => msgDiv.innerHTML = '', 5000); 
+        }); 
+    }
+
+    // Pages
+    function renderHome() {
+        return `<div class="hero"><h2><span>Élégance Africa</span><br>La mode qui vous sublime</h2><p>Découvrez notre collection de vêtements et chaussures tendance, qualité premium à prix abordables. L'élégance est notre identité, la qualité notre promesse.</p><a href="#" data-nav="shop" class="cta-btn">Découvrez notre collection</a></div>
+        ${renderStatsSection()}
+        ${renderLiveCounterSection()}
+        ${renderTestimonialsSection()}
+        ${renderAfricaGallerySection()}
+        ${renderPricingSection()}
+        ${renderGoogleMapsSection()}
+        ${renderContactFormSection()}
+        ${renderSocialSection()}
+        ${renderNewsletterSection()}
+        ${renderFaqSection()}
+        ${renderFooter()}`;
+    }
+
+    function renderShop() { return `<div class="filters-section"><button class="filter-btn" data-filter="all">Tous</button><button class="filter-btn" data-filter="hommes">Hommes</button><button class="filter-btn" data-filter="femmes">Femmes</button><button class="filter-btn" data-filter="vetements-hommes">Vêtements H</button><button class="filter-btn" data-filter="vetements-femmes">Vêtements F</button><button class="filter-btn" data-filter="chaussures-hommes">Chaussures H</button><button class="filter-btn" data-filter="chaussures-femmes">Chaussures F</button><div class="price-filter">Prix max: <input type="number" id="priceMax" value="200" style="width:80px; padding:5px; border-radius:20px; border:1px solid #ccc;"> €</div><div class="size-filter">Taille: <select id="sizeFilter" style="padding:5px; border-radius:20px;"><option value="">Toutes</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>40</option><option>41</option><option>42</option><option>43</option></select></div></div>${renderProductsGrid(getFilteredProducts())}${renderFooter()}`; }
+    
+    function renderAbout() { return `<div class="hero" style="padding:60px 20px;"><h2>À propos <span>d'Élégance Africa</span></h2><p>Basée au cœur de l'Afrique, notre marque allie modernité et tradition. L'élégance n'est pas un choix, c'est une identité.</p></div>${renderStatsSection()}${renderLiveCounterSection()}${renderTestimonialsSection()}${renderAfricaGallerySection()}${renderPricingSection()}${renderGoogleMapsSection()}${renderContactFormSection()}${renderSocialSection()}${renderNewsletterSection()}${renderFaqSection()}${renderFooter()}`; }
+    
+    function renderContact() { return `<div class="hero" style="padding:60px 20px;"><h2>Contactez-<span>nous</span></h2><p>Nous sommes à votre écoute</p></div>${renderGoogleMapsSection()}${renderContactFormSection()}${renderSocialSection()}${renderFooter()}`; }
+
+    function loadPage(pageId) {
+        let html = "";
+        if(pageId === "home") html = renderHome();
+        else if(pageId === "shop") { currentFilter = "all"; html = renderShop(); }
+        else if(pageId === "men") { currentFilter = "hommes"; html = renderShop(); }
+        else if(pageId === "women") { currentFilter = "femmes"; html = renderShop(); }
+        else if(pageId === "shoes-men") { currentFilter = "chaussures-hommes"; html = renderShop(); }
+        else if(pageId === "shoes-women") { currentFilter = "chaussures-femmes"; html = renderShop(); }
+        else if(pageId === "about") html = renderAbout();
+        else if(pageId === "contact") html = renderContact();
+        else html = renderHome();
+        mainEl.innerHTML = html;
+        setTimeout(() => { initStatsCounters(); initFaqAccordion(); attachPricingEvents(); initNewsletter(); initContactForm(); attachProductEvents(); }, 100);
+        if(pageId !== "home" && pageId !== "about" && pageId !== "contact") {
+            const priceInput = document.getElementById("priceMax"); if(priceInput) priceInput.addEventListener("input", (e) => { currentPriceMax = parseFloat(e.target.value) || 9999; renderShopPage(); });
+            const sizeSelect = document.getElementById("sizeFilter"); if(sizeSelect) sizeSelect.addEventListener("change", (e) => { currentSize = e.target.value; renderShopPage(); });
+            document.querySelectorAll(".filter-btn").forEach(btn => btn.addEventListener("click", (e) => { currentFilter = btn.dataset.filter; renderShopPage(); }));
+        }
+        document.querySelectorAll("[data-nav]").forEach(el => el.addEventListener("click", (e) => { e.preventDefault(); loadPage(el.dataset.nav); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+        // Mettre à jour la classe active
+        document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+        const activeLink = document.querySelector(`.nav-links a[data-page="${pageId}"]`);
+        if(activeLink) activeLink.classList.add('active');
+    }
+    
+    function renderShopPage() { const filtered = getFilteredProducts(); mainEl.innerHTML = `<div class="filters-section">${document.querySelector('.filters-section')?.innerHTML || ''}</div>${renderProductsGrid(filtered)}${renderFooter()}`; attachProductEvents(); }
+
+    // Mise à jour live des compteurs
+    setInterval(() => {
+        const liveVisitors = document.getElementById("liveVisitors");
+        const todayViews = document.getElementById("todayViews");
+        const currentPageViews = document.getElementById("currentPageViews");
+        if(liveVisitors) { let v = parseInt(liveVisitors.innerText) || 128; v += Math.floor(Math.random() * 5) - 2; if(v<100) v=100; if(v>350) v=350; liveVisitors.innerText = v; }
+        if(todayViews) { let v = parseInt(todayViews.innerText) || 2450; v += Math.floor(Math.random() * 15) - 5; if(v<2300) v=2300; if(v>2800) v=2800; todayViews.innerText = v; }
+        if(currentPageViews) { let v = parseInt(currentPageViews.innerText) || 18; v += Math.floor(Math.random() * 4) - 1; if(v<8) v=8; if(v>45) v=45; currentPageViews.innerText = v; }
+    }, 5000);
+
+    // Gestion mobile dropdown et initialisation
+    document.addEventListener("DOMContentLoaded", () => {
+        loadCart(); 
+        loadPage("home"); 
+        
+        // Gestion dropdown sur mobile
+        const dropdowns = document.querySelectorAll('.dropdown');
+        dropdowns.forEach(dropdown => {
+            const link = dropdown.querySelector('a');
+            link.addEventListener('click', (e) => {
+                if(window.innerWidth <= 860) {
+                    e.preventDefault();
+                    dropdown.classList.toggle('active');
+                }
+            });
+        });
+        
+        document.getElementById("cartIcon").addEventListener("click", () => cartSidebar.classList.add("open")); 
+        document.getElementById("closeCart").addEventListener("click", () => cartSidebar.classList.remove("open")); 
+        document.getElementById("searchIcon").addEventListener("click", () => { 
+            const sc = document.getElementById("searchContainer"); 
+            sc.style.display = sc.style.display === "none" ? "flex" : "none"; 
+        }); 
+        document.getElementById("searchBtn").addEventListener("click", () => { 
+            currentSearch = document.getElementById("searchInput").value; 
+            loadPage("shop"); 
+        }); 
+        document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("navLinks").classList.toggle("show")); 
+        document.getElementById("checkoutBtn").addEventListener("click", () => { 
+            if(cart.length===0) alert("Panier vide"); 
+            else { 
+                let msg = "Commande :\n"; 
+                cart.forEach(i => msg += `- ${i.name} x${i.quantity} - ${i.price*i.quantity}€\n`); 
+                msg += `Total: ${cart.reduce((a,b)=>a+b.price*b.quantity,0).toFixed(2)}€`; 
+                window.open(`https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank"); 
+            } 
+        }); 
+    });
+</script>
+</body>
+</html>
